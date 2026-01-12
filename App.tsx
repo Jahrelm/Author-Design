@@ -1,18 +1,27 @@
 import React, { useEffect } from 'react';
 import Lenis from '@studio-freight/lenis';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import NavBar from './components/NavBar';
-import Hero from './components/Hero';
-import About from './components/About';
-import Books from './components/Books';
-import Contact from './components/Contact';
 import CustomCursor from './components/CustomCursor';
+import Home from './pages/Home';
+import BooksPage from './pages/BooksPage';
 
-const App: React.FC = () => {
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+};
+
+const AppContent: React.FC = () => {
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical', // Changed from direction to orientation if using v1, or remove if not needed
+      orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
       wheelMultiplier: 1,
@@ -34,6 +43,7 @@ const App: React.FC = () => {
   return (
     <div className="min-h-screen bg-sand-bg font-sans text-primary selection:bg-primary selection:text-white cursor-none">
       <CustomCursor />
+      <ScrollToTop />
 
       {/* Noise Overlay */}
       <div className="fixed inset-0 opacity-[0.03] pointer-events-none z-[90] mix-blend-overlay">
@@ -46,13 +56,20 @@ const App: React.FC = () => {
       </div>
 
       <NavBar />
-      <main>
-        <Hero />
-        <About />
-        <Books />
-        <Contact />
-      </main>
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/books" element={<BooksPage />} />
+      </Routes>
     </div>
+  );
+};
+
+const App: React.FC = () => {
+  return (
+    <Router>
+      <AppContent />
+    </Router>
   );
 };
 

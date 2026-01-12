@@ -23,7 +23,7 @@ const Contact: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
+              transition={{ delay: 0.1, duration: 1.5 }}
               className="text-4xl md:text-6xl font-display font-bold text-primary mb-12 leading-tight"
             >
               Let's start a conversation.
@@ -34,7 +34,7 @@ const Contact: React.FC = () => {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: 0.2 }}
+                transition={{ delay: 0.2, duration: 1.5 }}
               >
                 <p className="text-xs font-bold tracking-widest text-secondary uppercase mb-2">Email</p>
                 <a href={`mailto:${CONTACT_INFO.email}`} className="text-2xl md:text-3xl font-display font-bold text-primary hover:text-accent transition-colors">
@@ -46,7 +46,7 @@ const Contact: React.FC = () => {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: 0.3 }}
+                transition={{ delay: 0.3, duration: 1.5 }}
               >
                 <p className="text-xs font-bold tracking-widest text-secondary uppercase mb-2">Phone</p>
                 <a href={`tel:${CONTACT_INFO.phone}`} className="text-2xl md:text-3xl font-display font-bold text-primary hover:text-accent transition-colors">
@@ -61,7 +61,7 @@ const Contact: React.FC = () => {
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.4 }}
+            transition={{ delay: 0.4, duration: 1.5 }}
             className="pt-8"
           >
             <form className="space-y-12">

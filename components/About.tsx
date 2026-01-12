@@ -20,7 +20,7 @@ const About: React.FC = () => {
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            transition={{ delay: 0.1 }}
+                            transition={{ delay: 0.1, duration: 1.5 }}
                             className="text-4xl md:text-6xl font-display font-bold text-primary leading-tight"
                         >
                             Passion for Learning & Storytelling
@@ -35,7 +35,7 @@ const About: React.FC = () => {
                                     initial={{ opacity: 0, y: 20 }}
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
-                                    transition={{ delay: 0.2 + (index * 0.1) }}
+                                    transition={{ delay: 0.2 + (index * 0.1), duration: 1.5 }}
                                 >
                                     {paragraph}
                                 </motion.p>
@@ -46,7 +46,7 @@ const About: React.FC = () => {
                             initial={{ opacity: 0, x: 20 }}
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
-                            transition={{ delay: 0.4 }}
+                            transition={{ delay: 0.4, duration: 1.5 }}
                             className="hidden md:flex flex-col gap-8 border-l border-primary/10 pl-8"
                         >
                             <div>

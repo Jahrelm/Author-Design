@@ -1,22 +1,63 @@
 import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { NAME } from '../constants';
 
 const NavBar: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
 
   const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Books', href: '#books' },
-    { name: 'Contact', href: '#contact' },
+    { name: 'Home', href: '/#home' },
+    { name: 'About', href: '/#about' },
+    { name: 'Books', href: '/books' },
+    { name: 'Contact', href: '/#contact' },
   ];
+
+  const handleNavClick = (href: string, e: React.MouseEvent) => {
+    e.preventDefault();
+    setIsMenuOpen(false);
+
+    if (href.startsWith('/#')) {
+      const hash = href.replace('/', '');
+      if (location.pathname === '/') {
+        // We are already home, just scroll
+        const element = document.querySelector(hash);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }
+      } else {
+        // Navigate home with hash
+        navigate('/');
+        // Timeout to allow navigation to happen then scroll
+        setTimeout(() => {
+          const element = document.querySelector(hash);
+          if (element) {
+            element.scrollIntoView({ behavior: 'smooth' });
+          }
+        }, 100);
+      }
+    } else {
+      // Normal navigation
+      navigate(href);
+    }
+  };
+
+  // Hide Navbar on Books Page to avoid overlap with custom Back button
+  if (location.pathname === '/books') {
+    return null;
+  }
 
   return (
     <>
       <nav className="fixed top-0 left-0 right-0 z-50 px-8 py-8 flex justify-between items-center mix-blend-difference text-primary">
-        <a href="#home" className="text-xl font-display font-bold tracking-tight">
+        <a
+          href="/#home"
+          onClick={(e) => handleNavClick('/#home', e)}
+          className="text-xl font-display font-bold tracking-tight"
+        >
           {NAME}
         </a>
 
@@ -25,7 +66,9 @@ const NavBar: React.FC = () => {
           className="hidden md:flex items-center gap-2 text-sm font-medium hover:opacity-70 transition-opacity"
         >
           MENU
-          <div className="w-8 h-[1px] bg-current" />
+          <div className="w-8 h-8 flex items-center justify-center">
+            <div className="w-8 h-[1px] bg-current" />
+          </div>
         </button>
 
         <button
@@ -57,11 +100,11 @@ const NavBar: React.FC = () => {
                 <motion.a
                   key={link.name}
                   href={link.href}
-                  onClick={() => setIsMenuOpen(false)}
+                  onClick={(e) => handleNavClick(link.href, e)}
                   initial={{ y: 20, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
                   transition={{ delay: index * 0.1 + 0.2 }}
-                  className="text-4xl md:text-6xl font-display font-bold text-primary hover:text-stroke hover:text-transparent transition-all duration-300"
+                  className="text-4xl md:text-6xl font-display font-bold text-primary hover:text-stroke hover:text-transparent transition-all duration-300 cursor-pointer"
                 >
                   {link.name}
                 </motion.a>

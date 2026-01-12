@@ -1,7 +1,8 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { BOOKS } from '../constants';
+import { Link } from 'react-router-dom';
+import { FEATURED_BOOKS } from '../constants';
 
 const Books: React.FC = () => {
     return (
@@ -22,13 +23,13 @@ const Books: React.FC = () => {
                 </div>
 
                 <div className="space-y-32">
-                    {BOOKS.map((book, index) => (
+                    {FEATURED_BOOKS.map((book, index) => (
                         <motion.div
                             key={book.id}
                             initial={{ opacity: 0, y: 40 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            transition={{ delay: index * 0.2 }}
+                            transition={{ delay: index * 0.2, duration: 1.5 }}
                             className="grid md:grid-cols-2 gap-12 md:gap-24 items-center group"
                         >
                             <div className={`relative aspect-[3/4] md:aspect-square bg-gray-100 overflow-hidden ${index % 2 === 1 ? 'md:order-2' : ''}`}>
@@ -62,6 +63,15 @@ const Books: React.FC = () => {
                             </div>
                         </motion.div>
                     ))}
+                </div>
+
+                <div className="mt-20 flex justify-center">
+                    <Link
+                        to="/books"
+                        className="px-8 py-4 border border-primary/20 rounded-full text-primary font-bold hover:bg-primary hover:text-white transition-all duration-300 tracking-wide uppercase text-sm"
+                    >
+                        View All Books
+                    </Link>
                 </div>
             </div>
         </section>
